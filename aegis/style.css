@@ -1,0 +1,108 @@
+:root{
+  --bg:#0d0d0c;
+  --ink:#e8e4dc;
+  --muted:#85817a;
+  --line:#242421;
+  --accent:#c8ff4d;
+  --serif:"Instrument Serif",Georgia,serif;
+  --sans:"Inter","Helvetica Neue",Helvetica,Arial,sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
+}
+
+*{box-sizing:border-box}
+body{
+  margin:0;background:var(--bg);color:var(--ink);
+  font-family:var(--sans);font-size:16px;line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+}
+main{max-width:720px;margin:0 auto;padding:0 28px 110px}
+a{color:inherit}
+
+/* ---------- header ---------- */
+header{padding:130px 0 0}
+.kicker{
+  font-family:var(--mono);font-size:11px;letter-spacing:.26em;
+  color:var(--accent);margin:0 0 30px;
+}
+h1{
+  font-family:var(--serif);font-weight:400;
+  font-size:clamp(42px,6.6vw,64px);line-height:1.04;letter-spacing:-.015em;
+  margin:0 0 24px;
+}
+h1 em{font-style:italic;color:var(--accent)}
+.lede{font-size:18px;line-height:1.6;color:var(--muted);margin:0;max-width:52ch}
+.links{
+  margin:34px 0 0;display:flex;gap:26px;flex-wrap:wrap;
+  font-family:var(--mono);font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;
+}
+.links a{text-decoration:none;color:var(--muted);border-bottom:1px solid var(--line);
+  padding-bottom:3px;transition:color .2s,border-color .2s}
+.links a:first-child{color:var(--accent);border-color:rgba(200,255,77,.35)}
+.links a:hover{color:var(--ink);border-color:var(--ink)}
+
+section{padding:76px 0 0}
+
+/* ---------- stats ---------- */
+.stats{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:26px;
+  margin-top:80px;padding-top:34px;border-top:1px solid var(--line);
+}
+.stat .n{display:block;font-family:var(--serif);font-size:34px;line-height:1;
+  letter-spacing:-.01em}
+.stat .l{display:block;margin-top:9px;font-family:var(--mono);font-size:9.5px;
+  letter-spacing:.11em;text-transform:uppercase;color:var(--muted);line-height:1.55}
+@media(max-width:620px){.stats{grid-template-columns:repeat(2,1fr);gap:28px 22px}}
+
+/* ---------- steps ---------- */
+.steps{list-style:none;margin:0;padding:0;counter-reset:s}
+.steps li{
+  counter-increment:s;padding:15px 0 15px 42px;position:relative;
+  border-bottom:1px solid var(--line);font-size:15px;color:var(--muted);
+}
+.steps li:first-child{border-top:1px solid var(--line)}
+.steps li::before{
+  content:"0" counter(s);position:absolute;left:0;top:17px;
+  font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;color:var(--accent);
+}
+.steps span{color:var(--ink);font-weight:500;margin-right:9px}
+
+/* ---------- figures ---------- */
+figure{margin:0 0 64px}
+figure:last-child{margin-bottom:0}
+figure img{display:block;width:100%;height:auto}
+figcaption{
+  margin-top:16px;padding-top:14px;border-top:1px solid var(--line);
+  font-size:14px;line-height:1.6;color:var(--muted);
+}
+
+/* ---------- table ---------- */
+.tablewrap{overflow-x:auto;border-top:1px solid var(--line)}
+table.panel{width:100%;border-collapse:collapse;font-size:13px;min-width:470px}
+table.panel th{
+  text-align:left;padding:13px 14px 13px 0;border-bottom:1px solid var(--line);
+  font-family:var(--mono);font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--muted);font-weight:400;white-space:nowrap;
+}
+table.panel td{padding:10px 14px 10px 0;border-bottom:1px solid rgba(36,36,33,.7)}
+table.panel th:last-child,table.panel td:last-child{padding-right:0}
+table.panel tr:last-child td{border-bottom:0}
+table.panel .seq{font-family:var(--mono);font-size:12px;white-space:nowrap}
+table.panel .num{text-align:right;font-family:var(--mono);font-variant-numeric:tabular-nums}
+table.panel .dim{color:var(--muted)}
+table.panel tr.hit .seq,table.panel tr.hit .num:first-of-type{color:var(--accent)}
+
+/* ---------- caveat ---------- */
+.caveat{
+  margin:0;padding-top:30px;border-top:1px solid var(--line);
+  font-size:14.5px;line-height:1.65;color:var(--muted);
+}
+
+/* ---------- footer ---------- */
+footer{
+  margin-top:76px;padding-top:28px;border-top:1px solid var(--line);
+  display:flex;gap:26px;
+  font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;
+  color:var(--muted);
+}
+footer a{text-decoration:none}
+footer a:hover{color:var(--ink)}

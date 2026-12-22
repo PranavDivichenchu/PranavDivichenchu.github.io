@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AEGIS — de novo design of sepsis protease inhibitors</title>
+<meta name="description" content="A generative pipeline that designs peptide inhibitors for the protease cascades that drive sepsis, and docks every candidate against 27 targets.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<link rel="canonical" href="https://pranavdivichenchu.com/aegis/">
+<meta name="robots" content="index, follow">
+<meta property="og:type" content="article">
+<meta property="og:title" content="AEGIS — de novo design of sepsis protease inhibitors">
+<meta property="og:description" content="A generative pipeline that designs peptide inhibitors for the protease cascades that drive sepsis, and docks every candidate against 27 targets.">
+<meta property="og:url" content="https://pranavdivichenchu.com/aegis/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<main>
+
+<header>
+  <p class="kicker">AEGIS</p>
+  <h1>Designing sepsis drugs that <em>don't exist yet</em>.</h1>
+  <p class="lede">Two adversarial networks write peptide inhibitors from scratch. ESMFold
+    folds them, AutoDock Vina docks them against all 27 sepsis proteases at once.</p>
+  <p class="links">
+    <a href="AEGIS_Sepsis_GAN_Paper.pdf">Paper (PDF)</a>
+    <a href="https://github.com/PranavDivichenchu/sepsis-protease-gan-docking">Code</a>
+    <a href="/">Pranav Divichenchu</a>
+  </p>
+</header>
+
+<!--DATA-->
+<div class="stats">
+  <div class="stat"><span class="n">781</span><span class="l">docking simulations</span></div>
+  <div class="stat"><span class="n">27</span><span class="l">sepsis protease targets</span></div>
+  <div class="stat"><span class="n">−11.88</span><span class="l">kcal/mol, best candidate</span></div>
+  <div class="stat"><span class="n">26/27</span><span class="l">panel members druglike</span></div>
+</div>
+<!--/DATA-->
+
+<section>
+  <ol class="steps">
+    <li><span>Learn</span> two GANs train on ~500 known inhibitors from MEROPS</li>
+    <li><span>Generate</span> novel 8-residue peptides, not modifications of the training set</li>
+    <li><span>Dock</span> ESMFold structures scored against each target's active site</li>
+    <li><span>Select</span> best candidate per protease, then screened for druglikeness</li>
+  </ol>
+</section>
+
+<section>
+  <figure>
+    <img src="figures/distribution.png" alt="Histogram of binding affinity across all 781 docking runs, split by source model">
+    <figcaption>781 runs, centred at −7.23 kcal/mol. 28 fall past −10, where binding
+      becomes tight and specific.</figcaption>
+  </figure>
+
+  <figure>
+    <img src="figures/proteases.png" alt="Mean binding affinity for each of the 27 protease targets">
+    <figcaption>MMP1 sits a full kcal/mol clear of everything else. The weakest targets,
+      NSP1 and neutrophil elastase, have narrow clefts an 8-mer fits badly.</figcaption>
+  </figure>
+
+  <figure>
+    <img src="figures/composition.png" alt="Residue frequency in the full library against the strongest binders">
+    <figcaption>Aromatics go from 9.5% of the library to 20.0% among the strong binders.
+      Proline roughly doubles.</figcaption>
+  </figure>
+
+  <figure>
+    <img src="figures/panel.png" alt="The 27 panel leads ranked by binding affinity">
+    <figcaption>One lead per protease. The panel averages −8.65 kcal/mol; 26 of the 27
+      score at or above 90 for druglikeness.</figcaption>
+  </figure>
+</section>
+
+<section>
+  <div class="tablewrap">
+<!--TABLE-->
+<table class="panel"><thead><tr><th>#</th><th>Peptide</th><th>Target</th><th class="num">kcal/mol</th><th>Model</th></tr></thead><tbody>
+<tr class="hit"><td class="dim">14</td><td class="seq">His-Pro-Glu-Arg-Pro-Phe-Gly-Trp</td><td>MMP1</td><td class="num">−11.880</td><td class="dim">cGAN</td></tr>
+<tr class="hit"><td class="dim">24</td><td class="seq">Thr-Leu-Phe-Leu-Trp-Phe-Ile-Tyr</td><td>Proteinase 3</td><td class="num">−11.137</td><td class="dim">Supreme</td></tr>
+<tr><td class="dim">13</td><td class="seq">Glu-Gly-Ser-Cys-Tyr-Gly-Thr-Glu</td><td>Kallikrein 2</td><td class="num">−9.717</td><td class="dim">Supreme</td></tr>
+<tr><td class="dim">25</td><td class="seq">His-His-Phe-Arg-Ile-Glu-His-Asn</td><td>Thrombin</td><td class="num">−9.500</td><td class="dim">Supreme</td></tr>
+<tr><td class="dim">2</td><td class="seq">Trp-Tyr-His-Asp-Gln-Phe-Gly-Phe</td><td>Caspase-3</td><td class="num">−9.462</td><td class="dim">cGAN</td></tr>
+<tr><td class="dim">8</td><td class="seq">Pro-Gly-Pro-His-His-Pro-Asp-Phe</td><td>Factor IXa</td><td class="num">−9.461</td><td class="dim">Supreme</td></tr>
+<tr><td class="dim">6</td><td class="seq">Asp-Glu-Met-Asp-Gly-Phe-Cys-Glu</td><td>Caspase-9</td><td class="num">−9.439</td><td class="dim">cGAN</td></tr>
+<tr><td class="dim">12</td><td class="seq">Phe-Trp-Lys-Arg-Pro-Ile-Phe-Phe</td><td>Kallikrein 1</td><td class="num">−9.360</td><td class="dim">cGAN</td></tr>
+<tr><td class="dim">19</td><td class="seq">Ile-Pro-Pro-Gly-Ala-Leu-Gly-Phe</td><td>MMP9</td><td class="num">−9.194</td><td class="dim">cGAN</td></tr>
+<tr><td class="dim">23</td><td class="seq">Ile-Asn-Ala-Arg-Trp-Lys-Phe-Ser</td><td>Plasmin</td><td class="num">−9.183</td><td class="dim">cGAN</td></tr>
+<tr><td class="dim">4</td><td class="seq">Phe-Asn-Ser-Asp-Trp-Phe-Lys-Ile</td><td>Caspase-7</td><td class="num">−9.092</td><td class="dim">cGAN</td></tr>
+<tr><td class="dim">17</td><td class="seq">Arg-Phe-Ala-Glu-Trp-Leu-Ala-Leu</td><td>MMP7</td><td class="num">−8.956</td><td class="dim">cGAN</td></tr>
+<tr><td class="dim">18</td><td class="seq">Leu-Lys-Thr-Gly-Trp-Phe-Phe-Gly</td><td>MMP8</td><td class="num">−8.808</td><td class="dim">Supreme</td></tr>
+<tr><td class="dim">16</td><td class="seq">Leu-Phe-Ala-Leu-Ile-Met-Pro-Met</td><td>MMP2</td><td class="num">−8.774</td><td class="dim">cGAN</td></tr>
+<tr><td class="dim">15</td><td class="seq">Glu-Trp-Ser-Cys-Leu-Phe-Phe-Lys</td><td>MMP12</td><td class="num">−8.716</td><td class="dim">Supreme</td></tr>
+<tr><td class="dim">21</td><td class="seq">Tyr-His-Pro-Arg-His-Arg-Phe-Glu</td><td>NSP2</td><td class="num">−8.543</td><td class="dim">cGAN</td></tr>
+<tr><td class="dim">11</td><td class="seq">His-His-Pro-Arg-His-Gln-Leu-His</td><td>Granzyme B</td><td class="num">−8.367</td><td class="dim">cGAN</td></tr>
+<tr><td class="dim">7</td><td class="seq">Cys-Thr-Ser-Val-Glu-Trp-Pro-Phe</td><td>Cathepsin G</td><td class="num">−8.194</td><td class="dim">Supreme</td></tr>
+<tr><td class="dim">3</td><td class="seq">Ser-Leu-Tyr-Asp-Gly-Trp-Gly-Phe</td><td>Caspase-6</td><td class="num">−7.958</td><td class="dim">cGAN</td></tr>
+<tr><td class="dim">26</td><td class="seq">Gln-Gly-Gly-Gly-Pro-Glu-His-Leu</td><td>Urokinase</td><td class="num">−7.951</td><td class="dim">Supreme</td></tr>
+<tr><td class="dim">9</td><td class="seq">Gly-Ile-Phe-Gly-Phe-Ile-Met-Leu</td><td>Factor VIIa</td><td class="num">−7.532</td><td class="dim">Supreme</td></tr>
+<tr><td class="dim">5</td><td class="seq">Ile-Glu-Pro-Asp-Ser-His-Pro-Pro</td><td>Caspase-8</td><td class="num">−7.492</td><td class="dim">cGAN</td></tr>
+<tr><td class="dim">22</td><td class="seq">Asp-Phe-Thr-Val-Ala-Met-Leu-His</td><td>Neutrophil elastase</td><td class="num">−7.380</td><td class="dim">Supreme</td></tr>
+<tr><td class="dim">10</td><td class="seq">Leu-Gln-Pro-Glu-Phe-Met-Gln-Leu</td><td>Factor Xa</td><td class="num">−7.217</td><td class="dim">Supreme</td></tr>
+<tr><td class="dim">1</td><td class="seq">Trp-Ser-Phe-Asp-Glu-Thr-His-Asp</td><td>Caspase-1</td><td class="num">−7.133</td><td class="dim">cGAN</td></tr>
+<tr><td class="dim">27</td><td class="seq">Gly-Val-Ser-Arg-Phe-Val-Met-His</td><td>tPA</td><td class="num">−7.010</td><td class="dim">Supreme</td></tr>
+<tr><td class="dim">20</td><td class="seq">Gly-Trp-Tyr-Glu-Gly-Ser-Gly-His</td><td>NSP1</td><td class="num">−6.099</td><td class="dim">Supreme</td></tr>
+</tbody></table>
+<!--/TABLE-->
+  </div>
+</section>
+
+<section>
+  <p class="caveat">Every number here is computational. Vina holds the receptor rigid, a
+    docking score is not an IC50, and short peptides are degraded quickly in the body.
+    These are leads worth synthesising, nothing more.</p>
+</section>
+
+<footer>
+  <a href="AEGIS_Sepsis_GAN_Paper.pdf">Paper</a>
+  <a href="https://github.com/PranavDivichenchu/sepsis-protease-gan-docking">Code</a>
+  <a href="/">Home</a>
+</footer>
+
+</main>
+</body>
+</html>
